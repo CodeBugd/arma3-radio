@@ -1,0 +1,62 @@
+[h1]Arma 3 Radio 0.20.0[/h1]
+Everyone (server and players) needs this version. Settings saved on your server stay as they are.
+
+[h2]New: Transmit power[/h2]
+[list]
+[*]Switch each radio between high and low power. Low power has a shorter range (server setting "Low power range", 40% by default) and is much harder for a Direction Finder to pick up
+[*]The radio screen shows "LO PWR", and the badge shows "LO" while you transmit on low power
+[*]Unbound keys under Configure Addons > Arma 3 Radio, or ACE self menu > Radio
+[/list]
+
+[h2]New: Channel scan[/h2]
+[list]
+[*]Your radio steps through the channels and stops on the first one with traffic, any side, then tells you which channel it was
+[*]Unbound keys under Configure Addons > Arma 3 Radio, or ACE self menu > Radio
+[/list]
+
+[h2]New: Direction Finder[/h2]
+[list]
+[*]New item "Direction Finder": a needle points at whoever is transmitting (any side, any channel) and at radio jammers, with bearing and signal strength
+[*]Weak signals give a less exact bearing (server setting "Direction finder error")
+[*]Mark the bearing as a line on your map. Take bearings from two places and the transmitter is where the lines cross
+[*]Turn it on from the ACE self menu, the item's inventory menu, or a key (unbound by default)
+[/list]
+
+[h2]New: Radio encryption by side[/h2]
+[list]
+[*]A radio only understands radios of its own side. Enemy traffic on your channel is heard as scrambled noise, and the server never sends you the enemy's voice
+[*]A radio keeps its side when someone else picks it up, so capture one to listen in. The radio screen shows whose key it has
+[*]Server setting "Radio encryption": Off / By side (default) / By side, allied sides share
+[/list]
+
+[h2]New: Zeus modules[/h2]
+Needs Zeus Enhanced (ZEN). Found under Modules > Arma 3 Radio:
+[list]
+[*][b]Give Radio / Take Radio[/b]: handheld, manpack or Direction Finder, for one unit or the whole group. An old backpack is left on the ground with its contents
+[*][b]Break / Fix Radio[/b]: a unit's radios stop working until fixed or respawn
+[*][b]Set Group Channels[/b]: set handheld and long-range channels for a whole group
+[*][b]Set Radio Key[/b]: change which side's traffic a unit's or group's radios understand
+[*][b]Zeus Radio (HQ)[/b]: pick the channels Zeus talks on. Players see Zeus as "HQ" (server setting "Zeus call sign")
+[*][b]Radio Jammer / Radio Relay / Remove Jammer / Relay[/b]: place them live, on an object or on the ground. Zeus sees them with icons
+[/list]
+
+[h2]New: For mission makers[/h2]
+[list]
+[*]Eden module [b]Radio Activity Area[/b]: fires when a player transmits inside an area, or when a player inside it is tuned to a channel. It can set a variable for a trigger and/or run code
+[*]Server event [b]DR_radioTransmit[/b] for every transmission start and stop: [unit, radio, channel, side key, started]
+[/list]
+
+[h2]Improvements[/h2]
+[list]
+[*]The server works out who hears whom about 40% faster (measured with 40 players). Big games put less load on the server
+[*]Own icons for the Handheld Radio, Manpack Radio and Direction Finder in the inventory and arsenal
+[*]The version number shown at game start is correct again
+[/list]
+
+[h2]Fixes[/h2]
+[list]
+[*]Fixed: your gun could stop firing after talking on the radio (the radio hand animation got stuck)
+[*]Fixed: vehicle intercom left passengers out. The default is now "Everyone inside" (servers that saved the old setting keep it)
+[*]Fixed: radios disappearing on respawn with gear systems such as ALiVE when pockets were full (the handheld now weighs nothing). If a respawn still loses it, you get it back with its channels
+[*]Fixed: radios removed from ACE Arsenal saved loadouts
+[/list]

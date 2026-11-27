@@ -1,0 +1,25 @@
+# NEVER commit the signing key: it signs every Workshop release.
+signing/
+*.biprivatekey
+
+# Build output and packaged mod (rebuilt by tools\build_mod.ps1 / package_workshop.ps1)
+build/
+dist/
+*.pbo
+*.bisign
+*.dll
+*.exe
+*.pdb
+*.obj
+*.lib
+
+# Local notes (server addresses, test history) and personal publish steps
+CLAUDE.md
+workshop/HOW_TO_PUBLISH.md
+
+# Editors / OS
+.vs/
+.vscode/
+*.user
+Thumbs.db
+desktop.ini

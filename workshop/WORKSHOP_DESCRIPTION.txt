@@ -1,0 +1,96 @@
+[h1]Arma 3 Radio[/h1]
+Proximity voice and radios for Arma 3, run by the Arma server itself. No Discord, no TeamSpeak, no accounts: join a server that runs the mod and you're on voice. Nearby players hear you by distance and direction, radios sound like radios, and the radio war is part of the game: encryption by side, jammers, relays, direction finding and captured radios.
+
+[b]Test version.[/b] Not made by, endorsed by or affiliated with Bohemia Interactive.
+
+[h2]Voice[/h2]
+[list]
+[*]Voice goes through the game server, encrypted. The server only sends your voice to players who could hear it (nearby, or tuned to your channel, in range and able to read it)
+[*]Proximity voice with whisper / normal / yell ([b]Ctrl+Tab[/b])
+[*]Vehicle intercom; voices muffled through hulls and walls; a little room echo indoors
+[*]Microphone clean-up: noise suppression, echo cancellation for open speakers, automatic mic volume, voice activation that ignores keyboards and coughs
+[*]Echo test and radio check: hear your own voice come back to check your mic
+[*]Dead players can talk to each other; Zeus hears every channel
+[/list]
+
+[h2]Radios[/h2]
+[list]
+[*][b]Handheld Radio[/b] (radio slot, ~3 km) and long-range [b]Manpack Radio[/b] (~20 km), plus vehicle long-range radios for the crew. Two channels each, each channel in its own ear
+[*]Channels stay with the radio, so a radio you pick up keeps its channels
+[*]Signal model: terrain blocks radio, height extends range, the voice gets thinner and drops out near the edge of range
+[*][b]Transmit power[/b]: low power has a shorter range and is much harder to find with a Direction Finder
+[*][b]Channel scan[/b]: the radio stops on the first channel with traffic
+[*]Loudspeaker mode: people around you hear your radio
+[*]Radio menus that look like real radios ([b]Ctrl+P[/b] handheld, [b]Alt+P[/b] long range), with a status light and signal bars
+[*]On-screen badge: what you're sending on, who's talking on your radios and how clear they are
+[/list]
+
+[h2]Electronic warfare[/h2]
+[list]
+[*][b]Encryption by side[/b]: enemy traffic on your channel is only scrambled noise, and the server never sends you their voice. A radio keeps its side, so capture one to listen in. Can be off, or shared between allied sides
+[*][b]Direction Finder[/b] item: a needle points at whoever is transmitting (any side, any channel) and at jammers. Mark bearings on your map and find the transmitter where the lines cross
+[*][b]Jammers[/b] blind radios near them; [b]relays[/b] carry calls over hills and long distances
+[/list]
+
+[h2]Zeus (with Zeus Enhanced)[/h2]
+Modules > Arma 3 Radio:
+[list]
+[*]Give / Take Radio (handheld, manpack or Direction Finder, one unit or a whole group)
+[*]Break / Fix Radio
+[*]Set Group Channels
+[*]Set Radio Key (change which side's traffic radios understand)
+[*]Zeus Radio (HQ): talk on any channel at any range; players see you as "HQ"
+[*]Radio Jammer, Radio Relay, Remove Jammer / Relay, shown to Zeus with icons
+[/list]
+
+[h2]ACE3 support[/h2]
+Unconscious players go silent, captives can't use radios, ACE hearing (earplugs, deafness) is respected, and the ACE self-interaction menu has a Radio entry (radio menu, voice level, swap channels, power, scan, Direction Finder). Works without ACE too.
+
+[h2]Requirements[/h2]
+[list]
+[*][b]CBA_A3[/b] (required)
+[*][b]Zeus Enhanced[/b] (optional, for the Zeus modules)
+[*][b]BattlEye off[/b] (client and server): the mod's DLL isn't BattlEye-whitelisted
+[*]Every player and the server need the mod
+[*]The server's voice port ([b]UDP 2310[/b] by default) must be reachable. See "Server admins" below
+[/list]
+
+[h2]Default keys[/h2]
+(change them under Options > Controls > Configure Addons > Arma 3 Radio, and unbind Arma's own Push to Talk from CapsLock)
+[list]
+[*][b]CapsLock[/b]: handheld, main channel. [b]Shift+CapsLock[/b]: handheld, second channel
+[*][b]Ctrl+CapsLock[/b]: long range (manpack or vehicle), main channel. [b]Ctrl+Shift+CapsLock[/b]: second channel
+[*][b]Ctrl+[ / Ctrl+][/b]: handheld channel. [b]Ctrl+Shift+[ / ][/b]: long-range channel
+[*][b]Ctrl+P[/b]: handheld radio. [b]Alt+P[/b]: long-range radio. [b]Ctrl+Tab[/b]: voice level
+[*]Unbound by default (set them if you want them): power, scan, swap channels, loudspeaker, Direction Finder on/off and mark bearing
+[/list]
+
+Settings: Options > Addon Options > Arma 3 Radio (microphone, speakers, volumes, ears, voice mode, noise suppression, echo cancellation, mic volume, echo test, display; mission and server options for ranges, channels, encryption, power, Direction Finder, vehicles and the voice port).
+
+[h2]Mission makers[/h2]
+Channel names, starting channels by group and your own radio item classes are under Eden > Settings > Addon Options > Mission > Arma 3 Radio. Per unit, in its init field:
+[code]this setVariable ["DR_preset", [hhMain, hhSecond, lrMain, lrSecond]];[/code]
+Eden > Modules > Arma 3 Radio:
+[list]
+[*][b]Radio Jammer / Radio Relay[/b]: sync one to an object (a truck, a tower, a crate) to make that object the jammer or relay; it moves with it and stops when it's destroyed. Sync a trigger to switch it on only while the trigger is active
+[*][b]Radio Activity Area[/b]: fires when a player transmits inside the area, or when a player inside it is tuned to a channel (filter by radio, channel and side). Sets a variable for your triggers and/or runs code. Good for intercept and radio-intel objectives
+[/list]
+From script (server):
+[code]["addJammer", _truck, 600, 1] call DR_fnc_signal;   // radius m, strength 0-1
+["addRelay", _tower, 3] call DR_fnc_signal;          // range x3
+["DR_radioTransmit", { params ["_unit", "_radio", "_channel", "_side", "_started"]; }] call CBA_fnc_addEventHandler;[/code]
+
+[h2]Server admins[/h2]
+[list]
+[*]The mod opens a voice port on the server: [b]UDP 2310[/b] (Addon Options > Server > Arma 3 Radio > Voice server UDP port)
+[*]The server finds its own addresses and asks a home router to forward the port (UPnP). The server log (.rpt) says whether players outside your network can reach voice
+[*]If it says they can't: forward UDP 2310 to the server PC on your router (and allow it in the firewall), and set "Voice server address" to your public IP or host name
+[*]Admins get a message in game if the voice port couldn't be opened or can't be reached from outside
+[*]For signature checking ([b]verifySignatures = 2[/b]) copy [b]keys\arma3radio.bikey[/b] into the server's keys folder
+[/list]
+
+[h2]Privacy[/h2]
+Your voice goes only to the game server you're playing on, encrypted with a key that server gives you for that session, and from there only to players who can hear you. Nothing is recorded or stored. No account, sign-in or outside service is involved.
+
+[h2]Open source parts[/h2]
+Voice is compressed with Opus; noise suppression is RNNoise; echo cancellation and automatic gain are from SpeexDSP (all Xiph.org, BSD licences, included in the mod folder).

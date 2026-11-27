@@ -1,0 +1,19 @@
+Arma 3 Radio
+Copyright (c) 2026 CodeBugd
+
+This work (everything in this repository except the third_party/ folder) is licensed under the
+Arma Public License Share Alike (APL-SA).
+
+Full licence text: https://www.bohemia.net/community/licenses/arma-public-license-share-alike
+
+In short (the full text above is what counts):
+- You may copy, share and change this work.
+- You must give credit to the author.
+- You may not use it commercially.
+- If you change it, you must share your changes under this same licence.
+- It may only be used with Bohemia Interactive games.
+
+Third-party code in third_party/ keeps its own licence (all BSD, Xiph.org):
+- Opus        third_party/opus/COPYING
+- RNNoise     third_party/rnnoise/COPYING
+- SpeexDSP    third_party/speexdsp/COPYING
